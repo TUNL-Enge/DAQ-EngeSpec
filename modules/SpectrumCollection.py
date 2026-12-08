@@ -1,5 +1,5 @@
 ## All of the stuff for opening spectra
-from PyQt5.QtCore import QThread
+from PySide6.QtCore import QThread
 from PySide6.QtWidgets import QApplication, QFileDialog, QStatusBar
 import numpy as np
 
