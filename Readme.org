@@ -23,6 +23,8 @@
      #+begin_src sh
        python3 -m pip install pip install -r requirements.txt
      #+end_src
+     Note that sometimes you'll need to =--break-system-packages= to
+     get this working. Or you can use a virtual environment.
    - CMake: Install CMake if it is not already available:
      #+begin_src sh
        brew install cmake
@@ -93,8 +95,10 @@
    - Required Python Libraries:\\
      Install the following libraries using pip:
      #+begin_src sh
-       python3 -m pip install matplotlib scipy PySide6
+       python3 -m pip install -r requirements.txt
      #+end_src
+     Note that sometimes you'll need to =--break-system-packages= to
+     get this working. Or you can use a virtual environment.
    - CMake: Install CMake if it is not already available:
      #+begin_src sh
        brew install cmake
