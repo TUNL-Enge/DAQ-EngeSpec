@@ -610,9 +610,10 @@ class Ui_MainWindow(QtWidgets.QMainWindow):
         ## Row for the start time
         hbox = QtWidgets.QHBoxLayout()
         lab = QtWidgets.QLabel("Run Number: ")
-        proc = subprocess.Popen(["odbedit -d Runinfo -c 'ls -v \"run number\"'"],
+        proc = subprocess.Popen(["odbedit -d Runinfo -c 'ls -v \"run number\"' -q"],
                                 stdout=subprocess.PIPE, shell=True)
         (runno, err) = proc.communicate()
+        ##print(runno, err)
         self.runnoval = QtWidgets.QLabel(str(int(runno)))
         self.runnoval.setAlignment(QtCore.Qt.AlignRight)
         self.runnoval.setTextInteractionFlags(QtCore.Qt.TextSelectableByMouse)
@@ -622,7 +623,7 @@ class Ui_MainWindow(QtWidgets.QMainWindow):
         ## Row for the star time of the run
         hbox2 = QtWidgets.QHBoxLayout()
         lab = QtWidgets.QLabel("Start time: ")
-        proc = subprocess.Popen(["odbedit -d Runinfo -c 'ls -v \"start time\"'"],
+        proc = subprocess.Popen(["odbedit -d Runinfo -c 'ls -v \"start time\"' -q"],
                                 stdout=subprocess.PIPE, shell=True)
         (starttime, err) = proc.communicate()
 
@@ -739,13 +740,13 @@ class Ui_MainWindow(QtWidgets.QMainWindow):
 
     ## Update run info
     def UpdateRuninfo(self):
-        proc = subprocess.Popen(["odbedit -d Runinfo -c 'ls -v \"run number\"'"],
+        proc = subprocess.Popen(["odbedit -d Runinfo -c 'ls -v \"run number\"' -q"],
                                 stdout=subprocess.PIPE, shell=True)
         (runno, err) = proc.communicate()
-        ##print(runno)
+        ##print(runno, str(int(runno)))
         self.runnoval.setText(str(int(runno)))
 
-        proc = subprocess.Popen(["odbedit -d Runinfo -c 'ls -v \"start time\"'"],
+        proc = subprocess.Popen(["odbedit -d Runinfo -c 'ls -v \"start time\"' -q"],
                                 stdout=subprocess.PIPE, shell=True)
         (starttime, err) = proc.communicate()
         ##print(starttime)
@@ -1052,11 +1053,11 @@ class TargetDialog(QtWidgets.QDialog):
 
 def set_target_id(target_id):
     s = f'set "/Targets/Target ID" "{target_id}"'
-    os.system("odbedit -c '" + s + "'")
+    os.system("odbedit -q -c '" + s + "'")
 
 
 def get_target_id():
-    l = os.popen('odbedit -d "/Targets/Target ID" -c " ls " ').readlines()[0]
+    l = os.popen('odbedit -q -d "/Targets/Target ID" -c " ls " ').readlines()[0]
     l = l.split()
     if l[0] == "Target" and l[1] == "ID":
         return " ".join(l[2:])

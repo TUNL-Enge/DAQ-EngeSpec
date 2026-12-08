@@ -74,4 +74,7 @@ if(NOT EXISTS "../mdpp-setup.csv")
 endif()
 
 ## Include all of the user files
-#include( CMakeUserLists.txt )
+if(NOT EXISTS "CMakeUserLists.txt")
+  file(TOUCH "CMakeUserLists.txt")
+endif()
+include( CMakeUserLists.txt )
