@@ -27,7 +27,7 @@
      get this working. Or you can use a virtual environment.
    - CMake: Install CMake if it is not already available:
      #+begin_src sh
-       brew install cmake
+       sudo apt install cmake
      #+end_src
    - Git: Verify Git is installed:
      #+begin_src sh
@@ -35,7 +35,7 @@
      #+end_src
      If not, install it:
      #+begin_src sh
-       brew install git
+       sudo apt install git
      #+end_src
    
 ** Clone the EngeSpec Repository
@@ -65,6 +65,10 @@
        cd /path/to/desired/installation/folder/EngeSpec/
        ln -s lib/libEngeSpec.so EngeSpec.so
      #+end_src
+** Running EngeSpec
+   #+begin_src sh
+     python3 EngeSpec.py
+   #+end_src
 ** Additional notes
    - If a configuration file (e.g., TOML) is required, ensure it is placed in the appropriate directory as per the EngeSpec documentation.
    - Dependencies:\\
@@ -138,6 +142,10 @@
        cd /path/to/desired/installation/folder/EngeSpec/
        ln -s lib/libEngeSpec.dylib EngeSpec.so
      #+end_src
+** Running EngeSpec
+   #+begin_src sh
+     python3 EngeSpec.py
+   #+end_src
 ** Additional notes
    - If a configuration file (e.g., TOML) is required, ensure it is placed in the appropriate directory as per the EngeSpec documentation.
    - Dependencies:\\
