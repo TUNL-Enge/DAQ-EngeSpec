@@ -1,20 +1,77 @@
 * EngeSpec
-  - Brief description
-  - How to use
-  - Installation
-    - Linux
-    - Mac
-* How to install on linux
+  EngeSpec is a graphical interface to view spectra generated from the
+  TUNL/MIDAS DAQ systems. It was originally designed for the Enge
+  split-pole spectrograph, using CAEN v785 and v775 modules, but has
+  since been extended by Caleb Marshall for use at the LENA laboratory
+  using Mesytec MDPPs. 
+
+  Below you'll find some installation instructions.
+  
+* How to install on linux (assuming a debian-based system)
 ** Prerequisites
-   Ensure the following are installed
-   - Boost and dependencies
+   Ensure the following are installed on your system:
+   - Python 3: Verify Python 3 is installed:
      #+begin_src sh
-         sudo apt install libboost-python-dev libboost-numpy-dev
+       python3 --version
      #+end_src
-   - Install the required python libraries (I do this in a virtual environment)
+     If not, install it:
      #+begin_src sh
-         python3 -m pip install -r requirements.txt 
+        sudo apt install python3
      #+end_src
+   - Required Python Libraries:\\
+     Install the following libraries using pip:
+     #+begin_src sh
+       python3 -m pip install pip install -r requirements.txt
+     #+end_src
+   - CMake: Install CMake if it is not already available:
+     #+begin_src sh
+       brew install cmake
+     #+end_src
+   - Git: Verify Git is installed:
+     #+begin_src sh
+       git --version
+     #+end_src
+     If not, install it:
+     #+begin_src sh
+       brew install git
+     #+end_src
+   
+** Clone the EngeSpec Repository
+   Choose a directory where you want to install EngeSpec and clone the
+   repository. Replace =/path/to/desired/installation/folder= with
+   your chosen path:
+   #+begin_src sh
+     cd /path/to/desired/installation/folder
+     git clone https://github.com/TUNL-Enge/DAQ-EngeSpec.git EngeSpec
+     cd EngeSpec
+     git checkout Development
+   #+end_src
+** Configure and Build the EngeSpec Library
+   - Navigate to the `lib` directory:
+     #+begin_src bash
+       cd /path/to/desired/installation/folder/EngeSpec/lib
+     #+end_src
+   - Build the library
+     #+begin_src sh
+       cmake .
+       make clean
+       make
+     #+end_src
+   - If successful, the build process will generate the necessary =.so= files.
+   - Link the sort routine
+     #+begin_src sh
+       cd /path/to/desired/installation/folder/EngeSpec/
+       ln -s lib/libEngeSpec.so EngeSpec.so
+     #+end_src
+** Additional notes
+   - If a configuration file (e.g., TOML) is required, ensure it is placed in the appropriate directory as per the EngeSpec documentation.
+   - Dependencies:\\
+     If additional dependencies or errors arise (e.g., missing Python modules), install them as needed using pip.
+
+  By following these steps, EngeSpec should be successfully installed
+  and configured on your linux system. If issues persist, refer to the
+  logs or consult with the developer.
+
 * How to install on a mac
   These are the updated instructions to install and configure EngeSpec
   on macOS, including steps for building dependencies and making
@@ -57,26 +114,14 @@
    #+begin_src sh
      cd /path/to/desired/installation/folder
      git clone https://github.com/TUNL-Enge/DAQ-EngeSpec.git EngeSpec
+     cd EngeSpec
+     git checkout Development
    #+end_src
 ** Configure and Build the EngeSpec Library
    - Navigate to the `lib` directory:
      #+begin_src bash
        cd /path/to/desired/installation/folder/EngeSpec/lib
      #+end_src
-   - Edit the =CMakeLists.txt= file to ensure compatibility with macOS:
-     - Locate and modify the sections where =target_link_libraries=
-       references =-lrt=. Replace them with conditional logic to
-       exclude =-lrt= for macOS.
-     - Example
-       #+begin_src 
-         if(NOT APPLE)
-             target_link_libraries( EngeSort ${Boost_LIBRARIES} EngeAnalyzer librootana.a -lz ${ROOT_LIBRARIES} libmidas.a -lrt )
-         else()
-             target_link_libraries( EngeSort ${Boost_LIBRARIES} EngeAnalyzer librootana.a -lz ${ROOT_LIBRARIES} libmidas.a )
-         endif()
-       #+end_src
-     - Repeat for other targets: =v1730Sort, MDPPSort, RBSSort= etc.
-     - Save all files
    - Build the library
      #+begin_src sh
        cmake .
@@ -106,3 +151,4 @@
   By following these steps, EngeSpec should be successfully installed
   and configured on your macOS system. If issues persist, refer to the
   logs or consult with the developer.
+
